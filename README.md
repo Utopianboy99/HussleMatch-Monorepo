@@ -1,78 +1,132 @@
 # HussleMatch
 
-**A unified workspace for the HussleMatch platform.**
+**A unified development workspace for the HussleMatch platform.**
 
-HussleMatch is a South African opportunity and networking platform designed to connect people with opportunities, resources, and communities.
+HussleMatch is a South African opportunity and networking platform. Its goal is to help people discover opportunities, connect with others, and access resources that support personal and professional development.
 
-This repository brings together the frontend and backend applications into one development workspace using Git submodules.
+This repository coordinates the frontend and backend as Git submodules. The application code and its Git history remain in their own repositories.
 
-## Repository Structure
+## Repositories
+
+| Component | Repository | Description |
+|---|---|---|
+| Frontend | [HM-Frontend](https://github.com/Utopianboy99/HM-Frontend) | React, TypeScript, Vite and Tailwind CSS application |
+| Backend | [HM-Backend](https://github.com/Utopianboy99/HM-Backend) | Node.js and Express API, MongoDB/Mongoose and Firebase Admin integration |
+
+## Project structure
 
 ```text
 HussleMatch-Monorepo/
-├── HM-Frontend/    # React + TypeScript + Vite + Tailwind CSS
-├── HM-Backend/     # Backend API and application services
+├── HM-Frontend/     # Frontend Git submodule
+├── HM-Backend/      # Backend Git submodule
 ├── .gitmodules
 └── README.md
 ```
 
-## Related Repositories
+## Requirements
 
-| Component | Repository |
-|---|---|
-| Frontend | [HM-Frontend](https://github.com/Utopianboy99/HM-Frontend) |
-| Backend | [HM-Backend](https://github.com/Utopianboy99/HM-Backend) |
+Install Git, Node.js and npm. Use a currently supported Node.js LTS release. Each application has its own dependencies and environment variables.
 
-## Getting Started
+## Getting started
 
-### 1. Clone the complete project
+### Clone the complete workspace
 
 ```bash
 git clone --recurse-submodules https://github.com/Utopianboy99/HussleMatch-Monorepo.git
 cd HussleMatch-Monorepo
 ```
 
-### 2. Initialise submodules if already cloned without them
+If you already cloned the workspace without its submodules:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-### 3. Open the workspace
-
-Open the root directory in VS Code or Claude Code.
-
-Both applications are available in the same workspace.
-
-## Working with Git
-
-Each application maintains its own Git history and remote repository.
-
-Commit and push application changes from their respective directories.
+### Configure and run the backend
 
 ```bash
-# Frontend
-cd HM-Frontend
-git add .
-git commit -m "Describe frontend changes"
-git push origin master
-
-# Backend
-cd ../HM-Backend
-git add .
-git commit -m "Describe backend changes"
-git push origin master
+cd HM-Backend
+npm install
 ```
 
-After pushing changes to either application, return to the root directory and update the submodule references:
+Copy `.env.example` to `.env`, then replace the placeholders with your own development credentials. See the backend README for the required variables.
+
+Start the API:
 
 ```bash
-cd ..
+node server.js
+```
+
+The example configuration uses port 3001 so it matches the frontend's default API URL. If you change the backend port, update `VITE_API_BASE_URL` in the frontend environment file to match.
+
+### Configure and run the frontend
+
+Open a second terminal:
+
+```bash
+cd HM-Frontend
+npm install
+```
+
+Copy `.env.example` to `.env` and configure the Firebase client settings and API base URL.
+
+Start Vite:
+
+```bash
+npm run dev
+```
+
+The frontend development server is configured to use port 5173.
+
+## Useful frontend commands
+
+Run these from `HM-Frontend`:
+
+```bash
+npm run dev       # Start the development server
+npm run build     # Type-check and create a production build
+npm run lint      # Run ESLint
+npm run preview   # Preview the production build
+npm run e2e       # Run Playwright end-to-end tests
+```
+
+## Working with Git submodules
+
+The frontend, backend and monorepo have separate Git histories.
+
+Make and commit frontend changes inside `HM-Frontend`, and backend changes inside `HM-Backend`. Push those commits to the relevant child repository first.
+
+Then update the submodule pointer in the parent repository:
+
+```bash
+cd ..  # Return to the monorepo root
 git add HM-Frontend HM-Backend
-git commit -m "Update frontend and backend references"
+git commit -m "chore: update application submodules"
 git push origin main
 ```
 
-## Development Philosophy
+Do not commit application source changes as if they were ordinary files in the parent repository. The parent tracks the exact commit of each submodule.
 
-HussleMatch is developed as a coordinated platform. Frontend and backend changes should be considered together to maintain API compatibility, consistent data structures, authentication flows, and overall application behaviour.
+## Contributing
+
+Contributions are welcome. Before opening a pull request:
+
+1. Read the relevant repository's `CONTRIBUTION.md`.
+2. Open an issue to discuss substantial changes before implementing them.
+3. Keep frontend and backend changes compatible.
+4. Run the available checks and explain anything you could not test.
+5. Never commit secrets, private keys, real user data or production environment files.
+
+See the [frontend contribution guide](https://github.com/Utopianboy99/HM-Frontend/blob/master/CONTRIBUTION.md) and [backend contribution guide](https://github.com/Utopianboy99/HM-Backend/blob/master/CONTRIBUTION.md).
+
+## Security
+
+Please do not publish security vulnerabilities in public issues. Read the [security policy](https://github.com/Utopianboy99/HM-Backend/blob/master/SECURITY.md) for responsible reporting instructions.
+
+## Licence
+
+The project is released under the MIT Licence. See the `LICENSE` file in this repository and in each application repository.
+
+## Project status
+
+HussleMatch is an evolving open-source project. Features, APIs and setup instructions may change as development continues. Check the relevant repository's issues and documentation before relying on a feature in production.
