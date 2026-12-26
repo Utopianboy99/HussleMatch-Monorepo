@@ -1,0 +1,8 @@
+[submodule "HM-Backend"]
+	path = HM-Backend
+	url = https://github.com/Utopianboy99/HM-Backend.git
+	branch = master
+[submodule "HM-Frontend"]
+	path = HM-Frontend
+	url = https://github.com/Utopianboy99/HM-Frontend.git
+	branch = master
